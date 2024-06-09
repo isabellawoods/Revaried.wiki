@@ -62,7 +62,7 @@ This is the behavior used by Exponential Lava and Soul Lava Bowls. It uses an in
   - *(Integer)* `ticks_on_fire`: An integer that defines how long the mob will be set on fire for. Defaults to `100` for Lava and to `200` for Soul Lava.
 
 ## Expo. Stew: Creating Your Own
-To make your own exponential stew, you will need to call this method on **FMLClientSetupEvent**. `name` is the id of the exponential stew in question, *"exponential_mushroom_stew"* for example, and `stewType` is what type of stew this is, such as *"mushroom"* for mushroom stew[^2].
+To make your own exponential stew, you will need to call this method on **FMLClientSetupEvent**. `name` is the id of the exponential stew in question, *"exponential_mushroom_stew"* for example, and `stewType` is what type of stew this is, such as *"mushroom"* for mushroom stew.
 
 ```java
 VSItemModelModels.expoStew(String name, String stewType)
@@ -70,7 +70,7 @@ VSItemModelModels.expoStew(String name, String stewType)
 
 Alternatively, you can use a pre-existing stew, and use resource packs to modify the models or add new ones, and use NBT editing to, for example, change the name of the stew.
 
-When creating a custom exponential stew, you will also need to call this method on the common load (**FMLCommonSetupEvent**), passing in your stew to make sure the model overrides will load correctly[^3].
+When creating a custom exponential stew, you will also need to call this method on the common load (**FMLCommonSetupEvent**), passing in your stew to make sure the model overrides will load correctly.
 
 ```java
 VSUtils.makeExpoStew(Item expoStew)
