@@ -161,7 +161,7 @@ public class ExampleStewBehaviors {
 }
 ```
 
-## Expo. Stew Behavior Classes: Behavior Classes
+## Expo. Stew Behavior Classes: `StewBehavior`
 When registering a new stew behavior, a class extending [`StewBehavior`](https://github.com/Fabricio20106/Variants/blob/forge-1.16.5/src/main/java/com/junethewoods/variants/item/custom/stew/StewBehavior.java) will be required. This class will automatically add the void method called `executeBehavior(ItemStack, World, LivingEntity)`, together with a method called `writePropertiesToNBT(ItemStack)`, which is where you save your classes' properties to the stew NBT.
 
 Additionally, you will need to override a method called `getBehaviorRegistry()`, in order to get your stew behavior from registry.
