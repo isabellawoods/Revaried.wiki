@@ -26,8 +26,8 @@ This is the behavior used by Exponential Water Bowls. It saves and applies effec
 
 Only the `id` and `duration` effect properties are saved to the existing stews, but only `id` is truly necessary to make the effect work.
 
-- **Registry Name**: `variants:effect`
-- **Name**: Effect (`stew_behavior.variants.effect`)
+- **Registry Name**: `variants:apply_mob_effects`
+- **Name**: Effect (`stew_behavior.variants.apply_mob_effects`)
 - **Properties**:
   - *(List)* `effects`: The root tag for effects for this behavior.
     - A single effect compound tag.
@@ -44,22 +44,62 @@ Only the `id` and `duration` effect properties are saved to the existing stews, 
 
 This is the behavior used by Exponential Milk Bowls. It uses a curative item to clear effects on the mob that drinks/eats it.
 
-- **Registry Name**: `variants:milk`
-- **Name**: Milk (`stew_behavior.variants.milk`)
+- **Registry Name**: `variants:clear_mob_effects`
+- **Name**: Milk (`stew_behavior.variants.clear_mob_effects`)
 - **Properties**:
   - `curative_item`: An *ItemStack* root tag that stores information about the curative item.
     - *(String)* `id`: A resource location for the item name. Defaults to `minecraft:milk_bucket`.
     - *(Byte)* `Count`: A byte that stored the stack size of this item. Defaults to `1`.
     - *(Compound)* `tag`: An optional compound that stores all the item's tags. Doesn't show up by default.
 
-### Set On Fire (`SetOnFireBehavior`):
+### Damage Entity (`DamageEntityBehavior`):
+
+This behavior is unused by default. It uses a source and an amount to damage the mob eating the stew.
+
+- **Registry Name**: `variants:damage_entity`
+- **Name**: Damage Entity (`stew_behavior.variants.damage_entity`)
+- **Properties**:
+  - *(String)* `source`: A damage source that defines what kind of damage is applied to the mob eating the stew. The names for the sources are in snakecase (lowercase separated by underscores). Defaults to `generic`.
+  - *(Float)* `amount`: A float that that defines how much damage is applied to the mob eating the stew. Defaults to `1`.
+
+#### Usable Damage Sources:
+- `generic`, `in_fire`, `on_fire`, `lava`, `lightning_bolt`, `hot_floor`, `in_wall`, `fly_into_wall`, `cramming`, `drown`, `starve`, `cactus`, `fall`, `magic`, `wither`, `anvil`, `out_of_world`, `falling_block`, `dragon_breath`, `dry_out`, `sweet_berry_bush`, `bad_respawn_point`, `redstone_poisoning`, `bluestone_poisoning`, `glowstone_poisoning`, `gunpowder_poisoning` and `explosive_blend_poisoning`.
+
+### Explode (`ExplodeBehavior`):
+
+This behavior is unused by default. It creates an explosion at the mob who ate the stew, using radius, set fire and mode parameters.
+
+- **Registry Name**: `variants:explode`
+- **Name**: Damage Entity (`stew_behavior.variants.explode`)
+- **Properties**:
+  - *(Float)* `radius`: The radius of the explosion. Defaults to `0`.
+  - *(Boolean)* `create_fire`: If the explosion makes fire like bed or End crystal explosions. Defaults to `false`
+  - *(String)* `source`: An optional damage source for this explosion. Currently, it may be bugged and may not apply. Defaults to `generic`.
+  - *(Enum)* `mode`: The mode for this explosion. It can be "`none`" (no block breaking), "`break`" (break and drop blocks) or "`destroy`" (break and not drop most blocks). Defaults to `none`.
+  - *(Integer Array)* `pos`: An optional integer array defining where this explosion will occur. Defaults to `[0, 0, 0]`.
+
+### Ignite (`IgniteBehavior`):
 
 This is the behavior used by Exponential Lava and Soul Lava Bowls. It uses an integer to use as a duration in ticks to set the mob on fire for.
 
-- **Registry Name**: `variants:lava`
-- **Name**: Lava (`stew_behavior.variants.lava`)
+- **Registry Name**: `variants:ignite`
+- **Name**: Lava (`stew_behavior.variants.ignite`)
 - **Properties**:
-  - *(Integer)* `ticks_on_fire`: An integer that defines how long the mob will be set on fire for. Defaults to `100` for Lava and to `200` for Soul Lava.
+  - *(Integer)* `ticks_on_fire`: An integer that defines how long the mob will be set on fire for. Defaults to `100` for Lava and `200` for Soul Lava.
+
+### Play Sound (`PlaySoundBehavior`):
+
+This behavior is unused by default. It plays any in-game sound using volume, pitch and category.
+
+- **Registry Name**: `variants:play_sound`
+- **Name**: Damage Entity (`stew_behavior.variants.play_sound`)
+- **Properties**:
+  - *(String)* `id`: A resource location for the sound to be played. Defaults to `minecraft:entity.cod.ambient`.
+  - *(Enum)* `category`: Which sound category to play this sound on. Can be `master`, `music`, `record`, `weather`, `block`, `hostile`, `neutral`, `player`, `ambient` or `voice`. Defaults to `master`.
+  - *(Integer Array)* `pos`: An optional integer array defining where this sound will play. Defaults to `[0, 0, 0]`
+  - *(Boolean)* `play_at_player`: Whether this sound plays from the player eating the stew. Defaults to `false`.
+  - *(Float)* `volume`: The volume for this sound. Clamps to between `0` and `2147483647` and defaults to `0`.
+  - *(Float)* `pitch`: The pitch for this sound. Clamps to between `0` and `2` and defaults to `0`.
 
 ## Expo. Stew: Creating Your Own
 To make your own exponential stew, you will need to call this method on **FMLClientSetupEvent**. `name` is the id of the exponential stew in question, *"exponential_mushroom_stew"* for example, and `stewType` is what type of stew this is, such as *"mushroom"* for mushroom stew.
